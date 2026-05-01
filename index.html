@@ -42,14 +42,10 @@
         .bg-animate { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #f0fdf4 0%, #e2e8f0 100%); }
         .dark .bg-animate { background: radial-gradient(circle at 50% 0%, #064e3b 0%, #020617 100%); }
         .btn-ripple:active { transform: scale(0.96); }
-        .status-offline { filter: grayscale(1); opacity: 0.8; pointer-events: none; }
-        .premium-shadow { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
-        .dark .premium-shadow { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
         #pwa-v6-popup { z-index: 9999; display: none; }
         .samsung-popup { border-radius: 28px 28px 0 0; background: #fff; color: #000; }
         .dark .samsung-popup { background: #1c1c1c; color: #fff; }
     </style>
-    <meta name="theme-color" content="#10b981">
 </head>
 <body class="text-slate-900 dark:text-slate-200 min-h-screen transition-colors duration-500 pb-24">
     <div class="bg-animate"></div>
@@ -95,13 +91,11 @@
                 <div>
                     <label class="text-[11px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 ml-1 mb-2 block">Branding & Template</label>
                     <div class="grid grid-cols-1 gap-4">
-                        <input type="text" id="appName" value="Absensi Puskesmas" class="chat-input w-full bg-slate-100/50 dark:bg-slate-900/50 border border-transparent dark:border-slate-800 rounded-3xl px-6 py-4 outline-none dark:text-white font-semibold">
+                        <input type="text" id="appName" value="Absensi Puskesmas" class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-transparent dark:border-slate-800 rounded-3xl px-6 py-4 outline-none dark:text-white font-semibold">
                         <select id="absensiTemplate" class="w-full bg-slate-100/50 dark:bg-slate-900/50 border border-transparent dark:border-slate-800 rounded-3xl px-6 py-4 outline-none appearance-none cursor-pointer dark:text-white font-semibold">
                             <option value="harian">Absensi Harian Umum</option>
                             <option value="shift">Absensi Shift (Pagi/Siang/Malam)</option>
                             <option value="nakes">Absensi Tenaga Kesehatan (Medis)</option>
-                            <option value="lapangan">Absensi Kunjungan Lapangan</option>
-                            <option value="posyandu">Absensi Petugas Posyandu</option>
                         </select>
                     </div>
                 </div>
@@ -133,33 +127,9 @@
                         <span class="text-xs font-bold dark:text-slate-300">GPS & Radius</span>
                     </label>
                     <label class="flex items-center gap-3 bg-slate-100/50 dark:bg-slate-900/50 p-4 rounded-3xl cursor-pointer">
-                        <input type="checkbox" id="vSelfie" class="w-5 h-5 accent-emerald-500">
-                        <span class="text-xs font-bold dark:text-slate-300">Kamera Selfie</span>
-                    </label>
-                    <label class="flex items-center gap-3 bg-slate-100/50 dark:bg-slate-900/50 p-4 rounded-3xl cursor-pointer">
-                        <input type="checkbox" id="vQr" class="w-5 h-5 accent-emerald-500">
-                        <span class="text-xs font-bold dark:text-slate-300">Scan QR Code</span>
-                    </label>
-                    <label class="flex items-center gap-3 bg-slate-100/50 dark:bg-slate-900/50 p-4 rounded-3xl cursor-pointer">
                         <input type="checkbox" id="vOffline" checked class="w-5 h-5 accent-emerald-500">
                         <span class="text-xs font-bold dark:text-slate-300">Offline Sync</span>
                     </label>
-                </div>
-            </div>
-
-            <div class="bg-blue-50 dark:bg-blue-500/5 p-5 rounded-3xl border border-blue-100/50 dark:border-blue-500/10 flex items-center justify-between">
-                <div class="flex items-center gap-4">
-                    <div class="w-10 h-10 bg-white dark:bg-slate-800 rounded-2xl flex items-center justify-center shadow-sm">
-                        <i data-lucide="activity" class="w-5 h-5 text-emerald-500"></i>
-                    </div>
-                    <div>
-                        <p class="text-[10px] font-black dark:text-white uppercase">Build Statistics</p>
-                        <p id="buildStat" class="text-[11px] text-slate-500">0 file diunggah | Ready</p>
-                    </div>
-                </div>
-                <div class="text-right">
-                    <p class="text-[9px] font-bold text-slate-400 uppercase">Est. Size</p>
-                    <p id="estSize" class="text-xs font-black text-blue-500">~ KB</p>
                 </div>
             </div>
 
@@ -171,7 +141,7 @@
                     </div>
                     <div>
                         <p class="text-lg font-bold dark:text-slate-200">Upload File Absensi</p>
-                        <p class="text-[11px] text-slate-400 uppercase font-black">Seret index.html ke sini</p>
+                        <p class="text-[11px] text-slate-400 uppercase font-black">index.html atau file .html lainnya</p>
                     </div>
                 </div>
             </div>
@@ -183,120 +153,17 @@
                 </button>
             </div>
 
-            <div id="messageBox" class="hidden p-5 rounded-3xl text-center text-xs font-bold uppercase tracking-widest animate-pulse border"></div>
+            <div id="messageBox" class="hidden p-5 rounded-3xl text-center text-xs font-bold uppercase tracking-widest border"></div>
         </div>
-
-        <footer class="pt-8 flex flex-col items-center gap-6">
-            <div class="flex items-center gap-3 px-6 py-3 glass-panel rounded-full border border-slate-200/50 dark:border-slate-700/50 premium-shadow">
-                <div id="footerStatusCircle" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                <span id="statTracker" class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Puskesmas Engine Online</span>
-            </div>
-            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">JIWACARE by <span class="text-slate-900 dark:text-white uppercase tracking-tighter">adi.p</span></p>
-        </footer>
     </main>
 
-    <div id="pwa-v6-popup" class="fixed inset-0 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/60 backdrop-blur-sm">
-        <div id="popup-ios" class="hidden glass-panel w-full max-sm:rounded-t-[2.5rem] sm:rounded-[2.5rem] p-8 shadow-2xl animate-slide-up flex flex-col items-center text-center">
-            <h3 class="text-2xl font-black mb-2">Install JiwaCare</h3>
-            <p class="text-sm text-slate-500 mb-8 font-medium">Klik Share <span class="ios-share-icon"></span> lalu 'Add to Home Screen' <span class="ios-plus-icon"></span></p>
-            <button onclick="handleInstallClick()" class="btn-ripple w-full bg-emerald-600 text-white font-black py-4 rounded-2xl">INSTALL SEKARANG</button>
-            <button onclick="closePopup()" class="w-full py-4 text-sm font-bold text-slate-400">NANTI SAJA</button>
-        </div>
-        <div id="popup-samsung" class="hidden samsung-popup w-full p-8 animate-slide-up flex flex-col shadow-2xl">
-            <h3 class="text-2xl font-bold mb-4">Install Absensi Pro</h3>
-            <div class="bg-slate-100 dark:bg-white/5 rounded-2xl p-6 mb-8 text-left text-xs font-semibold">Gunakan Samsung Internet untuk pengalaman absensi terbaik.</div>
-            <div class="flex gap-4">
-                <button onclick="closePopup()" class="flex-1 py-4 font-bold text-slate-400 bg-slate-100 dark:bg-white/5 rounded-2xl">Batal</button>
-                <button onclick="handleInstallClick()" class="flex-[2] py-4 font-bold text-white bg-samsung-blue rounded-2xl">Instal Sekarang</button>
-            </div>
-        </div>
-        <div id="popup-chrome" class="hidden glass-panel w-full max-w-md rounded-4xl p-8 animate-ios-pop m-4 text-center">
-            <h3 class="text-2xl font-black mb-4">Aplikasi Siap Digunakan</h3>
-            <button onclick="handleInstallClick()" class="btn-ripple w-full bg-slate-900 dark:bg-emerald-600 text-white font-black py-4 rounded-2xl shadow-xl">TAMBAHKAN KE LAYAR UTAMA</button>
-            <button onclick="closePopup()" class="w-full py-4 text-sm font-bold text-slate-400">TUTUP</button>
-        </div>
-    </div>
-
-    <div id="install-loading" class="fixed inset-0 z-[10000] bg-white dark:bg-ios-dark hidden flex flex-col items-center justify-center p-10">
-        <div id="play-circle" class="w-32 h-32 border-8 border-emerald-500 rounded-full mb-10"></div>
-        <h2 class="text-2xl font-black mb-2">Menginstal JiwaCare...</h2>
-        <p id="install-percent" class="text-emerald-500 font-black text-xl mb-8">0%</p>
-        <div class="w-full max-w-xs h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-            <div id="install-bar" class="h-full bg-emerald-500 w-0"></div>
-        </div>
-    </div>
-
     <script>
-        const V6_CONFIG = { POPUP_DELAY: 1500, KEY_INSTALLED: 'jiwacare_pwa_installed' };
-        let deferredPrompt;
-        let isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
         let uploadedIcon = null;
         let selectedFiles = [];
 
-        // --- UTILS & STATUS ---
         const vibrate = (ms = 50) => { if ("vibrate" in navigator) navigator.vibrate(ms); };
-        const playSound = () => { try { const ctx = new AudioContext(); const osc = ctx.createOscillator(); osc.connect(ctx.destination); osc.frequency.value = 600; osc.start(); osc.stop(ctx.currentTime + 0.1); } catch (e) {} };
-        const detectDevice = () => {
-            const ua = navigator.userAgent.toLowerCase();
-            if (/iphone|ipad|ipod/.test(ua)) return 'ios';
-            if (/samsung|sm-/.test(ua)) return 'samsung';
-            return 'desktop';
-        };
 
-        function updateOnlineStatus() {
-            const isOnline = navigator.onLine;
-            document.getElementById('statusDot').className = `relative inline-flex rounded-full h-2 w-2 ${isOnline ? 'bg-emerald-500' : 'bg-red-500'}`;
-            document.getElementById('engineStatus').textContent = isOnline ? 'JIWACARE ENGINE ACTIVE' : 'OFFLINE MODE (LOCAL SYNC)';
-            if(!isOnline) showMsg("Berjalan dalam mode offline", "error");
-        }
-        window.addEventListener('online', updateOnlineStatus);
-        window.addEventListener('offline', updateOnlineStatus);
-
-        // --- PWA LOGIC ---
-        const initPWAV6 = () => {
-            updateOnlineStatus();
-            if (isStandalone) {
-                document.getElementById('installedBadge').classList.remove('hidden');
-                return;
-            }
-            window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault(); deferredPrompt = e;
-                setTimeout(showUltraPopup, V6_CONFIG.POPUP_DELAY);
-            });
-            if (detectDevice() === 'ios' && !isStandalone) setTimeout(showUltraPopup, V6_CONFIG.POPUP_DELAY);
-        };
-
-        const showUltraPopup = () => {
-            if (localStorage.getItem(V6_CONFIG.KEY_INSTALLED)) return;
-            const wrap = document.getElementById('pwa-v6-popup'); wrap.style.display = 'flex';
-            const dev = detectDevice();
-            document.getElementById('popup-ios').classList.toggle('hidden', dev !== 'ios');
-            document.getElementById('popup-samsung').classList.toggle('hidden', dev !== 'samsung');
-            document.getElementById('popup-chrome').classList.toggle('hidden', dev !== 'desktop' && dev !== 'android');
-        };
-
-        const closePopup = () => { document.getElementById('pwa-v6-popup').style.display = 'none'; };
-
-        async function handleInstallClick() {
-            if (deferredPrompt) {
-                document.getElementById('install-loading').classList.remove('hidden');
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                if (outcome === 'accepted') successFlow();
-                else document.getElementById('install-loading').classList.add('hidden');
-                deferredPrompt = null; closePopup();
-            } else {
-                showMsg("Gunakan Menu Browser untuk menginstal", "success");
-            }
-        }
-
-        const successFlow = () => {
-            localStorage.setItem(V6_CONFIG.KEY_INSTALLED, 'true');
-            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-            location.reload();
-        };
-
-        // --- BUILDER CORE ---
+        // Handle Ikon
         document.getElementById('iconInput').addEventListener('change', (e) => {
             const f = e.target.files[0];
             if (f) {
@@ -306,7 +173,7 @@
                     i.onload = () => { 
                         uploadedIcon = i;
                         document.getElementById('iconStatusText').textContent = "Ikon Siap";
-                        document.getElementById('iconStatusText').className = "text-[10px] font-black text-emerald-500 uppercase";
+                        document.getElementById('iconStatusText').classList.add("text-emerald-500");
                     };
                     i.src = ev.target.result;
                 };
@@ -314,13 +181,12 @@
             }
         });
 
+        // Handle File HTML
         document.getElementById('htmlInput').addEventListener('change', (e) => {
             selectedFiles = Array.from(e.target.files).filter(f => f.name.endsWith('.html'));
             if (selectedFiles.length > 0) {
-                playSound(); vibrate();
-                document.getElementById('buildStat').textContent = `${selectedFiles.length} file diunggah | Verifikasi Sukses`;
+                vibrate();
                 document.getElementById('actionArea').classList.remove('hidden');
-                document.getElementById('estSize').textContent = `~${Math.round(selectedFiles[0].size/1024 + 200)} KB`;
                 document.getElementById('uploadContent').innerHTML = `
                     <div class="w-20 h-20 bg-emerald-500/10 rounded-[2.5rem] flex items-center justify-center mx-auto"><i data-lucide="check" class="w-10 h-10 text-emerald-500"></i></div>
                     <p class="text-lg font-black text-emerald-600 mt-2">${selectedFiles.length} File Terkunci</p>
@@ -340,7 +206,7 @@
 
                 showMsg("Injeksi Monster Engine...", "success");
 
-                // Injeksi PWA Header & Monster Logic
+                // Header PWA
                 const pwaHeader = `
     <meta name="theme-color" content="${themeColor}">
     <link rel="manifest" href="manifest.json?v=${ver}">
@@ -352,61 +218,63 @@
     </style>
     <div id="offline-banner">MODE OFFLINE - DATA TERSIMPAN LOKAL</div>`;
 
+                // Body PWA Script
                 const pwaBody = `
     <script>
-      // SMART OFFLINE SYNC
-      const P_CONFIG = { gps: ${document.getElementById('vGps').checked}, selfie: ${document.getElementById('vSelfie').checked}, sync: ${document.getElementById('vOffline').checked} };
-      
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=${ver}');
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js?v=${ver}');
+        });
       }
-
-      window.addEventListener('offline', () => document.getElementById('offline-banner').style.display='block');
-      window.addEventListener('online', () => {
-        document.getElementById('offline-banner').style.display='none';
-        syncData();
-      });
-
-      function syncData() {
-        const queue = JSON.parse(localStorage.getItem('absensi_queue') || '[]');
-        if(queue.length > 0) {
-            console.log('Syncing data Puskesmas...');
-            // Logika Auto kirim ke GAS
-            queue.forEach(item => { /* Post to API */ });
-            localStorage.setItem('absensi_queue', '[]');
-        }
-      }
+      window.addEventListener('offline', () => { document.getElementById('offline-banner').style.display='block'; });
+      window.addEventListener('online', () => { document.getElementById('offline-banner').style.display='none'; });
     <\/script>`;
 
-                // Build Files
-                const cacheList = ['./', './manifest.json', './icon-192.png', './icon-512.png'];
+                const cacheList = ['manifest.json', 'icon-192.png', 'icon-512.png'];
+                
                 for (const f of selectedFiles) {
                     let text = await f.text();
+                    // Injeksi sebelum tag tutup
                     text = text.replace(/<\/head>/i, pwaHeader + '\n</head>');
                     text = text.replace(/<\/body>/i, pwaBody + '\n</body>');
                     folder.file(f.name, text);
-                    cacheList.push('./' + f.name);
+                    cacheList.push(f.name);
                 }
 
                 // Manifest
                 folder.file("manifest.json", JSON.stringify({
-                    "name": appName, "short_name": "JiwaCare",
-                    "start_url": "index.html", "display": "standalone",
-                    "background_color": "#ffffff", "theme_color": themeColor,
-                    "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }]
+                    "name": appName,
+                    "short_name": "JiwaCare",
+                    "start_url": selectedFiles[0].name,
+                    "display": "standalone",
+                    "background_color": "#ffffff",
+                    "theme_color": themeColor,
+                    "icons": [
+                        { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+                        { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+                    ]
                 }, null, 2));
 
-                // SW Monster
+                // Service Worker (Fixed Bug)
                 folder.file("sw.js", `
-const C = 'jiwacare-v${ver}';
-const A = ${JSON.stringify(cacheList)};
-self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(A))));
+const CACHE_NAME = 'jiwacare-v${ver}';
+const ASSETS = ${JSON.stringify(cacheList)};
+
+self.addEventListener('install', e => {
+    e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
+});
+
 self.addEventListener('fetch', e => {
-    if (e.request.url.includes('script.google.com')) return; // ANTI CACHE GAS
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+    // Abaikan request ke GAS agar tidak terjadi CORS/Cache error
+    if (e.request.url.includes('script.google.com') || e.request.url.includes('google.com')) {
+        return fetch(e.request);
+    }
+    e.respondWith(
+        caches.match(e.request).then(r => r || fetch(e.request))
+    );
 });`);
 
-                // Icons
+                // Generate Icons
                 const i192 = await generateIconBlob(192, themeColor, appName);
                 const i512 = await generateIconBlob(512, themeColor, appName);
                 folder.file("icon-192.png", i192);
@@ -415,18 +283,23 @@ self.addEventListener('fetch', e => {
                 const blob = await zip.generateAsync({type:"blob"});
                 const a = document.createElement('a');
                 a.href = URL.createObjectURL(blob);
-                a.download = `JIWACARE_ABSENSI_${ver}.zip`;
+                a.download = `JIWACARE_BUILD_${ver}.zip`;
                 a.click();
-                showMsg("Build Berhasil! ZIP Siap Upload", "success");
-            } catch (e) { showMsg("Error: " + e.message, "error"); }
+                
+                showMsg("Build Berhasil! Cek Folder Download", "success");
+            } catch (e) { 
+                console.error(e);
+                showMsg("Error: " + e.message, "error"); 
+            }
         }
 
         function generateIconBlob(s, c, t) {
             return new Promise(res => {
                 const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
                 const ctx = cv.getContext('2d');
-                if(uploadedIcon) ctx.drawImage(uploadedIcon, 0,0,s,s);
-                else {
+                if(uploadedIcon) {
+                    ctx.drawImage(uploadedIcon, 0,0,s,s);
+                } else {
                     ctx.fillStyle = c; ctx.fillRect(0,0,s,s);
                     ctx.fillStyle = "white"; ctx.font = `bold ${s/2}px sans-serif`;
                     ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -442,7 +315,6 @@ self.addEventListener('fetch', e => {
             m.classList.remove('hidden'); setTimeout(() => m.classList.add('hidden'), 4000);
         }
 
-        initPWAV6();
         lucide.createIcons();
         document.getElementById('themeToggle').addEventListener('click', () => {
             const isDark = document.documentElement.classList.toggle('dark');
