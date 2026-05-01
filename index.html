@@ -50,16 +50,6 @@
         .dark .samsung-popup { background: #1c1c1c; color: #fff; }
     </style>
     <meta name="theme-color" content="#10b981">
-
-    <meta name="theme-color" content="#10b981">
-    <link rel="manifest" href="manifest.json?v=1777440391476">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <link rel="apple-touch-icon" href="icon-192.png">
-    <style>
-        #offline-banner { position:fixed; top:0; left:0; right:0; background:#ef4444; color:white; text-align:center; padding:5px; z-index:9999; font-weight:bold; display:none; }
-    </style>
-    <div id="offline-banner">MODE OFFLINE - DATA TERSIMPAN LOKAL</div>
 </head>
 <body class="text-slate-900 dark:text-slate-200 min-h-screen transition-colors duration-500 pb-24">
     <div class="bg-animate"></div>
@@ -393,32 +383,7 @@
                 for (const f of selectedFiles) {
                     let text = await f.text();
                     text = text.replace(/<\/head>/i, pwaHeader + '\n</head>');
-                    text = text.replace(/<\/body>/i, pwaBody + '\n
-    <script>
-      // SMART OFFLINE SYNC
-      const P_CONFIG = { gps: true, selfie: true, sync: true };
-      
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=1777440391476');
-      }
-
-      window.addEventListener('offline', () => document.getElementById('offline-banner').style.display='block');
-      window.addEventListener('online', () => {
-        document.getElementById('offline-banner').style.display='none';
-        syncData();
-      });
-
-      function syncData() {
-        const queue = JSON.parse(localStorage.getItem('absensi_queue') || '[]');
-        if(queue.length > 0) {
-            console.log('Syncing data Puskesmas...');
-            // Logika Auto kirim ke GAS
-            queue.forEach(item => { /* Post to API */ });
-            localStorage.setItem('absensi_queue', '[]');
-        }
-      }
-    </script>
-</body>');
+                    text = text.replace(/<\/body>/i, pwaBody + '\n</body>');
                     folder.file(f.name, text);
                     cacheList.push('./' + f.name);
                 }
